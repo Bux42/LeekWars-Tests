@@ -1,0 +1,10 @@
+function getSpentOpsPercentUsed(integer spentOps) {
+    integer maxOps = getMaxOperations()
+
+    // things get weird below this threshold ?
+    if ((spentOps / maxOps) < 0.00001) {
+        return 0
+    }
+
+    return (spentOps / maxOps) * 100
+}

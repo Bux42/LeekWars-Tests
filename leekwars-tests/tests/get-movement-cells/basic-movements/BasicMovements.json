@@ -1,0 +1,9 @@
+{
+  "scenario": {
+    "type": "1v1",
+    "custom_seed": 42,
+    "player_leek": {
+      "cellId": 284
+    }
+  }
+}

@@ -1,0 +1,28 @@
+include("../../../test_lib/TestLib")
+
+function setupFunction() {
+    // call your setup code here
+}
+
+function getMovementCells(arg) {
+    Array<integer> movementCellIds = []
+    // call the function to test here
+    return movementCellIds
+}
+
+TestLib tlib = TestLib(setupFunction)
+
+Array<Test> allTests = [
+    Test("GetMovementCells 0 MPs", getMovementCells, 0, [284]),
+    Test("GetMovementCells 1 MPs", getMovementCells, 1, [284, 266, 302, 301]),
+    Test("GetMovementCells 2 MPs", getMovementCells, 2, [284, 266, 302, 301, 249, 283, 320, 285, 319]),
+    Test("GetMovementCells 3 MPs", getMovementCells, 3, [284, 266, 302, 301, 249, 283, 320, 285, 319, 231, 232, 265, 338, 303, 337]),
+    Test("GetMovementCells 4 MPs", getMovementCells, 4, [284, 266, 302, 301, 249, 283, 320, 285, 319, 231, 232, 265, 338, 303, 337, 213, 214, 250, 247, 282, 356, 321, 355, 286]),
+    Test("GetMovementCells 5 MPs", getMovementCells, 5, [284, 266, 302, 301, 249, 283, 320, 285, 319, 231, 232, 265, 338, 303, 337, 213, 214, 250, 247, 282, 356, 321, 355, 286, 195, 196, 230, 197, 229, 264, 299, 339, 373, 304, 269]),
+    Test("GetMovementCells 6 MPs", getMovementCells, 6, [284, 266, 302, 301, 249, 283, 320, 285, 319, 231, 232, 265, 338, 303, 337, 213, 214, 250, 247, 282, 356, 321, 355, 286, 195, 196, 230, 197, 229, 264, 299, 339, 373, 304, 269, 178, 212, 179, 180, 211, 246, 281, 316, 322, 391, 287, 251, 252]),
+    Test("GetMovementCells 7 MPs", getMovementCells, 7, [284, 266, 302, 301, 249, 283, 320, 285, 319, 231, 232, 265, 338, 303, 337, 213, 214, 250, 247, 282, 356, 321, 355, 286, 195, 196, 230, 197, 229, 264, 299, 339, 373, 304, 269, 178, 212, 179, 180, 211, 246, 281, 316, 322, 391, 287, 251, 252, 160, 161, 162, 163, 193, 228, 263, 298, 333, 340, 305, 409, 270, 234]),
+]
+
+tlib.ExecuteAllTests(allTests)
+
+useChip(CHIP_APOCALYPSE)

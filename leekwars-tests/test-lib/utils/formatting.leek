@@ -1,0 +1,25 @@
+function formatFloat(real nb, integer maxDecimalPoints) {
+    string nbStr = string(nb)
+    integer dotIndex = indexOf(nbStr, '.')
+
+    // decimal points detected
+    if (dotIndex != -1) {
+        integer strLen = length(nbStr)
+
+        // no decimal points
+        if (maxDecimalPoints < 1) {
+            return substring(nbStr, 0, dotIndex)
+        }
+
+        // get decimal points len
+        integer decimalPoints = length(substring(nbStr, dotIndex, strLen - dotIndex)) - 1 // remove 1 for '.' char
+        integer diff = decimalPoints - maxDecimalPoints
+
+        if (diff > 0) {
+            // cut str to keep correct amount of decimal points
+            return substring(nbStr, 0, strLen - diff)
+        }
+    }
+    
+    return nbStr
+}

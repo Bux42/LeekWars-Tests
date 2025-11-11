@@ -1,0 +1,100 @@
+include("./utils/formatting")
+include("./utils/ops")
+
+class Test {
+    public string label
+    public func
+    public funcArgs
+    public expectedFuncOutput
+    
+    constructor (string label, func, funcArgs, expectedFuncOutput) {
+        this.label = label
+        this.func = func
+        this.funcArgs = funcArgs
+        this.expectedFuncOutput = expectedFuncOutput
+    }
+}
+
+class SpentOpsWrapperReturnType {
+    public integer spentOps
+    public funcOutput
+
+    constructor (integer spentOps, funcOutput) {
+        this.spentOps = spentOps
+        this.funcOutput = funcOutput
+    }
+}
+
+class TestLib {
+    constructor (setupFunc) {
+        SpentOpsWrapperReturnType setupResult = this.SpentOpsWrapper(setupFunc, null)
+
+        string spentOpsString = this.GetSpentOpsString(setupResult.spentOps)
+        debug("🔥[TestLib]" + spentOpsString + " setup done")
+    }
+
+    public SpentOpsWrapperReturnType SpentOpsWrapper(func, funcArgs) {
+        integer startOps = getOperations()
+        var funcOutput = func(funcArgs)
+        integer endOps = getOperations()
+
+        return SpentOpsWrapperReturnType(endOps - startOps, funcOutput)
+    }
+
+    public string GetSpentOpsString(integer spentOps) {
+        string spentOptsPercent = formatFloat(getSpentOpsPercentUsed(spentOps), 2)
+        string spentOpsString = "[" + spentOps + " OPs (" + spentOptsPercent + "%)]"
+
+        return spentOpsString
+    }
+
+    public boolean ExecuteTest(label, func, funcArgs, expectedFuncOutput) {
+        SpentOpsWrapperReturnType executionResult = this.SpentOpsWrapper(func, funcArgs)
+        string spentOpsString = this.GetSpentOpsString(executionResult.spentOps)
+
+        if (executionResult.funcOutput != expectedFuncOutput) {
+            debugE("⚠️[" + label + "]" + spentOpsString + " Expected: " + expectedFuncOutput + " but got: " + executionResult.funcOutput + " instead")
+            pause()
+            return false
+        } else {
+            debug("✅[" + label + "]" + spentOpsString + " Passed!")
+            return true
+        }
+    }
+
+    public void EndFight() {
+        // kill all entities on map
+        useChip(CHIP_APOCALYPSE)
+    }
+
+    public void ExecuteSingleTest(label, func, funcArgs expectedFuncOutput) {
+        this.ExecuteTest(label, func, funcArgs expectedFuncOutput)
+        this.EndFight()
+    }
+
+    public void ExecuteAllTests(Array<Test> tests) {
+        Array<boolean> testResults = []
+
+        for (Test test in tests) {
+            boolean success = this.ExecuteTest(test.label, test.func, test.funcArgs, test.expectedFuncOutput)
+            push(testResults, success)
+        }
+
+        Array<boolean> validTests = arrayFilter(testResults, function(boolean success) {
+            return success
+        })
+        integer validTestsCount = count(validTests)
+
+        string emoji = "✅"
+
+        if (validTestsCount == 0) {
+            emoji = "⛔"
+        } else if (validTestsCount < count(tests)) {
+            emoji = "🟧"
+        }
+
+        debug(emoji + " " + validTestsCount + " / " + count(tests) + " tests passed")
+
+        this.EndFight()
+    }
+}
