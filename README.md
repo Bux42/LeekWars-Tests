@@ -87,3 +87,7 @@ Output for executing a batch test (notice the CHIP_APOCALYPSE to end the fight w
 Same output but with one test failing (notice the pause() after a failed, useful for troubleshooting when a test is failing)
 
 ![example_partially_valid_batch_test_output](images/example_partially_valid_batch_test_output.png)
+
+## Discord
+
+Join the **Leek Wars Tools** [Discord](https://discord.gg/Py6EaDhQE5)
